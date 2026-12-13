@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#8f101b">
+  <title>English Language Project | Class Food Survey</title>
+  <style>
+    :root {
+      --red: #8f101b;
+      --deep-red: #5e0912;
+      --gold: #f6d783;
+      --cream: #fff8e9;
+      --ink: #3b1720;
+      --muted: #795d5d;
+      --card: rgba(255, 250, 239, .94);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      background:
+        linear-gradient(135deg, rgba(80, 5, 15, .88), rgba(145, 15, 28, .78)),
+        radial-gradient(circle at 15% 15%, #d74a45 0, transparent 35%),
+        radial-gradient(circle at 85% 75%, #5d0711 0, transparent 40%),
+        #8f101b;
+      background-attachment: fixed;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .22;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23f6d783' stroke-opacity='.55'%3E%3Cpath d='M30 18v24m-12-12h24m-20-8 16 16m0-16L22 38M130 100v28m-14-14h28m-24-10 20 20m0-20-20 20M60 125v18m-9-9h18'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 180px 180px;
+    }
+    #snow { position: fixed; inset: 0; pointer-events: none; z-index: 5; overflow: hidden; }
+    .flake {
+      position: absolute; top: -20px; color: white; opacity: .8;
+      text-shadow: 0 0 8px rgba(255,255,255,.7);
+      animation: fall linear infinite;
+    }
+    @keyframes fall { to { transform: translate3d(35px, 110vh, 0) rotate(360deg); } }
+    .wrap { width: min(1080px, calc(100% - 32px)); margin: 0 auto; position: relative; z-index: 1; }
+    header { text-align: center; color: var(--cream); padding: 58px 12px 34px; }
+    .eyebrow {
+      display: inline-block; border: 1px solid rgba(246,215,131,.7);
+      color: var(--gold); border-radius: 999px; padding: 7px 15px;
+      letter-spacing: .16em; text-transform: uppercase; font: 11px Arial, sans-serif;
+    }
+    h1 { font-size: clamp(2.5rem, 7vw, 4.8rem); line-height: 1.03; margin: 20px 0 12px; color: #fff8e9; text-shadow: 0 4px 22px rgba(0,0,0,.25); }
+    .subtitle { max-width: 650px; margin: 0 auto; color: #ffe9d2; font: 16px/1.7 Arial, sans-serif; }
+    .ornament { color: var(--gold); font-size: 23px; letter-spacing: .45em; margin-top: 22px; }
+    main { padding-bottom: 52px; }
+    .card {
+      background: var(--card); border: 1px solid rgba(246,215,131,.85);
+      border-radius: 22px; padding: clamp(22px, 4vw, 38px);
+      box-shadow: 0 18px 55px rgba(37,0,7,.25); margin: 0 0 22px;
+    }
+    .section-kicker { color: #a52a32; font: 11px Arial, sans-serif; text-transform: uppercase; letter-spacing: .17em; font-weight: bold; }
+    h2 { color: var(--red); font-size: clamp(1.65rem, 4vw, 2.25rem); margin: 9px 0 13px; }
+    p { line-height: 1.7; }
+    .intro-grid { display: grid; grid-template-columns: 1.25fr .75fr; gap: 24px; align-items: center; }
+    .holiday-note { background: #fff1d3; border-left: 4px solid #c99b37; border-radius: 12px; padding: 17px 19px; color: #68451c; font: 14px/1.6 Arial, sans-serif; }
+    .holiday-note strong { display: block; margin-bottom: 4px; color: #8a5d15; }
+    .chart-head { display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap; }
+    .sample-label { color: #8a5d15; background: #fff0c9; border: 1px solid #e8ca82; border-radius: 999px; padding: 7px 12px; font: 11px Arial, sans-serif; letter-spacing: .06em; text-transform: uppercase; }
+    .chart { display: flex; align-items: end; justify-content: space-around; gap: clamp(8px, 2vw, 22px); height: 280px; padding: 25px 12px 0; border-bottom: 2px solid #d9c6a1; margin-top: 20px; }
+    .bar-group { height: 100%; flex: 1; display: flex; flex-direction: column; justify-content: end; align-items: center; min-width: 0; }
+    .bar-value { color: var(--red); font: bold 14px Arial, sans-serif; margin-bottom: 7px; }
+    .bar { width: min(100%, 76px); min-height: 5px; border-radius: 9px 9px 0 0; background: linear-gradient(180deg, #e7bd5d, #b51e2b); box-shadow: 0 5px 14px rgba(143,16,27,.14); transition: height .7s ease; }
+    .bar-group:nth-child(even) .bar { background: linear-gradient(180deg, #f1d88f, #8f101b); }
+    .bar-label { min-height: 42px; padding-top: 10px; color: #62464a; font: 12px/1.3 Arial, sans-serif; text-align: center; overflow-wrap: anywhere; }
+    .chart-foot { color: var(--muted); font: 12px/1.5 Arial, sans-serif; margin-top: 14px; }
+    .insights { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 20px; }
+    .insight { background: #fff6e5; border: 1px solid #ead8b4; border-radius: 14px; padding: 17px; }
+    .insight small { display: block; color: #8b6b43; font: 11px Arial, sans-serif; text-transform: uppercase; letter-spacing: .1em; }
+    .insight strong { display: block; color: var(--red); font-size: 1.35rem; margin: 7px 0 4px; }
+    .insight span { color: #765d5d; font: 12px/1.45 Arial, sans-serif; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 18px; }
+    .step { padding: 17px; border-radius: 14px; background: #fff6e5; }
+    .step b { color: #a21b27; font-size: 1.35rem; }
+    .step p { margin: 7px 0 0; font: 13px/1.55 Arial, sans-serif; color: #684f50; }
+    footer { text-align: center; color: #ffe8cf; padding: 8px 15px 35px; font: 12px/1.7 Arial, sans-serif; }
+    footer span { color: var(--gold); }
+    @media (max-width: 700px) {
+      header { padding-top: 42px; }
+      .intro-grid { grid-template-columns: 1fr; }
+      .insights, .steps { grid-template-columns: 1fr; }
+      .chart { height: 235px; gap: 6px; padding-left: 0; padding-right: 0; }
+      .bar-label { font-size: 10px; }
+      .bar-value { font-size: 12px; }
+      .card { border-radius: 17px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="snow" aria-hidden="true"></div>
+  <div class="wrap">
+    <header>
+      <div class="eyebrow">A festive classroom survey</div>
+      <h1>English Language<br>Project</h1>
+      <p class="subtitle">What food do our classmates like the most? Let's explore our class preferences through a survey and a bar chart.</p>
+      <div class="ornament">✦ ❄ ✦</div>
+    </header>
+
+    <main>
+      <section class="card intro-grid">
+        <div>
+          <div class="section-kicker">Our project</div>
+          <h2>Food Preferences in Our Class</h2>
+          <p>In this project, we are finding out which food is the most popular among our classmates. We will collect their answers, count the votes and present the results in a bar chart.</p>
+          <p>The survey helps us practise asking questions, working with information and describing results in English.</p>
+        </div>
+        <aside class="holiday-note">
+          <strong>❄ A little note</strong>
+          The chart on this first version uses sample data only. It is an example of how the results will look. Real class survey results will be added after the questionnaire.
+        </aside>
+      </section>
+
+      <section class="card">
+        <div class="chart-head">
+          <div>
+            <div class="section-kicker">Survey results</div>
+            <h2>Our Favourite Foods</h2>
+          </div>
+          <span class="sample-label">Sample data · not real votes</span>
+        </div>
+        <div class="chart" role="img" aria-label="Sample bar chart showing votes for pizza, sushi, burgers, pasta and salad">
+          <div class="bar-group"><div class="bar-value">8</div><div class="bar" style="height:80%"></div><div class="bar-label">Pizza</div></div>
+          <div class="bar-group"><div class="bar-value">5</div><div class="bar" style="height:50%"></div><div class="bar-label">Sushi</div></div>
+          <div class="bar-group"><div class="bar-value">7</div><div class="bar" style="height:70%"></div><div class="bar-label">Burgers</div></div>
+          <div class="bar-group"><div class="bar-value">6</div><div class="bar" style="height:60%"></div><div class="bar-label">Pasta</div></div>
+          <div class="bar-group"><div class="bar-value">4</div><div class="bar" style="height:40%"></div><div class="bar-label">Salad</div></div>
+        </div>
+        <p class="chart-foot">Number of classmates (sample votes). The final chart will be updated with the real answers collected in our class.</p>
+        <div class="insights">
+          <div class="insight"><small>Most popular</small><strong>Pizza</strong><span>8 sample votes</span></div>
+          <div class="insight"><small>Least popular</small><strong>Salad</strong><span>4 sample votes</span></div>
+          <div class="insight"><small>Total answers</small><strong>30</strong><span>Sample votes only</span></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-kicker">How we work</div>
+        <h2>Project Steps</h2>
+        <div class="steps">
+          <div class="step"><b>01</b><p><strong>Ask</strong><br>Ask each classmate: “What is your favourite food?”</p></div>
+          <div class="step"><b>02</b><p><strong>Count</strong><br>Write down each answer and count how many votes each food gets.</p></div>
+          <div class="step"><b>03</b><p><strong>Present</strong><br>Create a bar chart and write a short conclusion in English.</p></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-kicker">Our conclusion</div>
+        <h2>What Can We Learn?</h2>
+        <p>This section will contain the final conclusion after we collect the real answers. We will explain which food is the most popular, which is the least popular and what the class results tell us.</p>
+      </section>
+    </main>
+    <footer>Made for an English class project <span>✦</span> Merry Christmas and Happy New Year!</footer>
+  </div>
+  <script>
+    const snow = document.getElementById('snow');
+    for (let i = 0; i < 48; i++) {
+      const flake = document.createElement('span');
+      flake.className = 'flake';
+      flake.textContent = Math.random() > .5 ? '❄' : '•';
+      flake.style.left = Math.random() * 100 + 'vw';
+      flake.style.fontSize = (8 + Math.random() * 13) + 'px';
+      flake.style.animationDuration = (7 + Math.random() * 12) + 's';
+      flake.style.animationDelay = (-Math.random() * 18) + 's';
+      snow.appendChild(flake);
+    }
+  </script>
+</body>
+</html>
