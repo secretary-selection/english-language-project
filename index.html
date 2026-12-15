@@ -7,29 +7,34 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;font-family:Arial,sans-serif;background:linear-gradient(145deg,#650914,#a81725 55%,#710d19);color:#fff8e8;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.25;background-image:radial-gradient(#fff 1px,transparent 1.5px);background-size:34px 34px}
-.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden}
-.snow i{position:absolute;top:-20px;color:white;font-style:normal;animation:fall linear infinite;opacity:.8}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:radial-gradient(#fff 1px,transparent 1.5px);background-size:34px 34px}
+#snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:3}
+#snow i{position:absolute;top:-20px;color:white;font-style:normal;animation:fall linear infinite;opacity:.8}
 @keyframes fall{to{transform:translate(25px,110vh) rotate(360deg)}}
-main{position:relative;z-index:1;width:min(1050px,92%);margin:0 auto;padding:42px 0 55px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:22px}
-.food{height:300px;padding:22px 18px 18px;border:1px solid #e9cc80;border-radius:20px;background:rgba(255,249,232,.96);box-shadow:0 14px 35px #35040a66;color:#76101a;display:flex;flex-direction:column;align-items:center}
-.name{font-size:21px;font-weight:700;margin:3px 0 10px}
-.plot{height:190px;width:100%;display:flex;align-items:flex-end;justify-content:center;border-bottom:2px solid #d9c79f;padding-bottom:0}
-.bar{width:58px;height:var(--height);min-height:0;border-radius:10px 10px 0 0;background:linear-gradient(#f4d783,#b51e2b);box-shadow:0 4px 12px #8f101b22}
-.count{font-size:18px;font-weight:700;margin-top:12px;color:#76101a}
-@media(max-width:480px){main{padding-top:24px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.food{height:260px;padding:16px 10px}.plot{height:160px}.name{font-size:18px}}
+main{position:relative;z-index:1;width:100%;min-height:100vh;padding:30px 3vw 55px;display:flex;align-items:center}
+.chart{width:100%;height:min(76vh,650px);min-height:400px;padding:34px clamp(12px,4vw,55px) 0;background:rgba(255,249,232,.97);border:1px solid #e9cc80;border-radius:22px;box-shadow:0 14px 35px #35040a66;color:#76101a;display:flex;flex-direction:column}
+.plot{flex:1;min-height:0;display:flex;align-items:stretch;border-left:2px solid #8b7770;border-bottom:2px solid #8b7770;background:repeating-linear-gradient(to top,transparent 0,transparent calc(20% - 1px),#e7dcc8 calc(20% - 1px),#e7dcc8 20%)}
+.group{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;position:relative}
+.value{height:25px;margin-bottom:7px;font-weight:bold;font-size:clamp(14px,2vw,21px);color:#76101a}
+.bar{width:min(48%,110px);height:var(--h);min-height:0;background:linear-gradient(180deg,#f4d783,#b51e2b);border-radius:9px 9px 0 0;box-shadow:0 4px 12px #8f101b22}
+.group.zero .bar{height:0;border-top:3px solid #b51e2b;border-radius:0}
+.labels{display:flex;margin-left:2px;padding-top:14px}
+.labels span{flex:1;text-align:center;font-weight:700;font-size:clamp(12px,2vw,20px);color:#76101a;overflow-wrap:anywhere}
+@media(max-width:600px){main{padding:18px 10px}.chart{height:72vh;min-height:360px;padding:25px 8px 0;border-radius:14px}.plot{background:repeating-linear-gradient(to top,transparent 0,transparent calc(25% - 1px),#e7dcc8 calc(25% - 1px),#e7dcc8 25%)}.bar{width:55%}.labels{padding-top:11px}.labels span{font-size:11px}}
 </style>
 </head>
 <body>
-<div class="snow" id="snow" aria-hidden="true"></div>
+<div id="snow" aria-hidden="true"></div>
 <main>
-<div class="grid">
-<section class="food"><div class="name">Apples</div><div class="plot"><div class="bar" style="--height:100%"></div></div><div class="count">10 students</div></section>
-<section class="food"><div class="name">Milk</div><div class="plot"><div class="bar" style="--height:60%"></div></div><div class="count">6 students</div></section>
-<section class="food"><div class="name">Chicken</div><div class="plot"><div class="bar" style="--height:80%"></div></div><div class="count">8 students</div></section>
-<section class="food"><div class="name">Carrots</div><div class="plot"><div class="bar" style="--height:0%"></div></div><div class="count">0 students</div></section>
-<section class="food"><div class="name">Potatoes</div><div class="plot"><div class="bar" style="--height:10%"></div></div><div class="count">1 student</div></section>
+<div class="chart" role="img" aria-label="Bar chart: Apples 10 students, Milk 6, Chicken 8, Carrots 0, Potatoes 1">
+<div class="plot">
+<div class="group"><div class="value">10</div><div class="bar" style="--h:100%"></div></div>
+<div class="group"><div class="value">6</div><div class="bar" style="--h:60%"></div></div>
+<div class="group"><div class="value">8</div><div class="bar" style="--h:80%"></div></div>
+<div class="group zero"><div class="value">0</div><div class="bar" style="--h:0%"></div></div>
+<div class="group"><div class="value">1</div><div class="bar" style="--h:10%"></div></div>
+</div>
+<div class="labels"><span>Apples</span><span>Milk</span><span>Chicken</span><span>Carrots</span><span>Potatoes</span></div>
 </div>
 </main>
 <script>
