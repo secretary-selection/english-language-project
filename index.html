@@ -13,7 +13,10 @@ body:after{content:"✦      ❄       ✧        ❄       ✦       ❄       
 #snow i{position:absolute;top:-20px;color:white;font-style:normal;animation:fall linear infinite;opacity:.8;text-shadow:0 0 8px white}
 @keyframes fall{to{transform:translate(25px,110vh) rotate(360deg)}}
 main{position:relative;z-index:1;width:100%;min-height:100vh;padding:52px 3vw 45px;display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:24px}
-h1{margin:0;text-align:center;color:#fff3d2;font-size:clamp(27px,4.5vw,48px);letter-spacing:.04em;text-shadow:0 3px 16px #31040a,0 0 22px #f6d78366}
+h1{position:relative;margin:2px auto 0;padding:20px 34px 16px;text-align:center;color:#fff1c9;font-size:clamp(25px,4vw,42px);font-weight:800;letter-spacing:.12em;text-transform:uppercase;text-shadow:0 3px 16px #31040a,0 0 22px #f6d78388}
+h1:before,h1:after{content:"✦  ✧  ✦";display:block;color:#f6d783;font-size:15px;letter-spacing:.65em;margin:0 auto 9px;text-shadow:0 0 12px #f6d78388}
+h1:after{margin:9px auto 0;transform:rotate(180deg)}
+h1 span{display:inline-block;border-top:1px solid #f6d78399;border-bottom:1px solid #f6d78399;padding:9px 4px}
 .chart{position:relative;overflow:hidden;width:100%;height:min(70vh,610px);min-height:400px;padding:45px clamp(12px,4vw,55px) 0;background:linear-gradient(145deg,rgba(255,252,241,.99),rgba(255,242,215,.97));border:2px solid #f1d58d;border-radius:25px;box-shadow:0 0 0 7px #f6d78318,0 22px 65px #27010899,0 0 35px #f6d78333;color:#76101a;display:flex;flex-direction:column}
 .chart:before,.chart:after{position:absolute;color:#bd8c32aa;pointer-events:none;font-size:clamp(22px,4vw,38px);letter-spacing:.35em}
 .chart:before{content:"✦  ❄  ✧";top:10px;left:18px}
@@ -25,14 +28,13 @@ h1{margin:0;text-align:center;color:#fff3d2;font-size:clamp(27px,4.5vw,48px);let
 @keyframes rise{from{transform:scaleY(.04);opacity:.45}to{transform:scaleY(1);opacity:1}}
 .labels{display:flex;margin-left:2px;padding-top:14px;padding-bottom:24px;flex:0 0 auto}
 .labels span{flex:1;text-align:center;font-weight:700;font-size:clamp(12px,2vw,20px);color:#76101a;overflow-wrap:anywhere}
-@media(max-width:600px){main{padding:52px 10px 24px;gap:17px}h1{font-size:27px}.chart{height:68vh;min-height:360px;padding:37px 8px 0;border-radius:17px}.plot{min-height:220px;background:repeating-linear-gradient(to top,transparent 0,transparent calc(25% - 1px),#e7dcc8 calc(25% - 1px),#e7dcc8 25%)}.bar{width:55%}.labels{padding-top:11px;padding-bottom:22px}.labels span{font-size:11px}.chart:before,.chart:after{font-size:17px}}
+@media(max-width:600px){main{padding:52px 10px 24px;gap:17px}h1{font-size:23px;padding:13px 8px 10px;letter-spacing:.08em}h1:before,h1:after{font-size:12px;letter-spacing:.4em}.chart{height:68vh;min-height:360px;padding:37px 8px 0;border-radius:17px}.plot{min-height:220px;background:repeating-linear-gradient(to top,transparent 0,transparent calc(25% - 1px),#e7dcc8 calc(25% - 1px),#e7dcc8 25%)}.bar{width:55%}.labels{padding-top:11px;padding-bottom:22px}.labels span{font-size:11px}.chart:before,.chart:after{font-size:17px}}
 @media(prefers-reduced-motion:reduce){.bar,#snow i{animation:none}}
 </style>
 </head>
 <body>
 <div id="snow" aria-hidden="true"></div>
 <main>
-<h1>Project Work Diagrams</h1>
 <div class="chart" role="img" aria-label="Bar chart: Apples 10 students, Milk 6, Chicken 8, Carrots 2, Potatoes 1">
 <div class="plot">
 <div class="group"><div class="value">10</div><div class="bar" style="--h:100%"></div></div>
@@ -43,6 +45,7 @@ h1{margin:0;text-align:center;color:#fff3d2;font-size:clamp(27px,4.5vw,48px);let
 </div>
 <div class="labels"><span>Apples</span><span>Milk</span><span>Chicken</span><span>Carrots</span><span>Potatoes</span></div>
 </div>
+<h1><span>Project Work Diagrams</span></h1>
 </main>
 <script>
 const snow=document.getElementById('snow');
