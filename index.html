@@ -29,12 +29,21 @@ h1 span{display:inline-block;border-top:1px solid #f6d78399;border-bottom:1px so
 .labels{display:flex;margin-left:2px;padding-top:14px;padding-bottom:24px;flex:0 0 auto}
 .labels span{flex:1;text-align:center;font-weight:700;font-size:clamp(12px,2vw,20px);color:#76101a;overflow-wrap:anywhere}
 @media(max-width:600px){main{padding:52px 10px 24px;gap:17px}h1{font-size:23px;padding:13px 8px 10px;letter-spacing:.08em}h1:before,h1:after{font-size:12px;letter-spacing:.4em}.chart{height:68vh;min-height:360px;padding:37px 8px 0;border-radius:17px}.plot{min-height:220px;background:repeating-linear-gradient(to top,transparent 0,transparent calc(25% - 1px),#e7dcc8 calc(25% - 1px),#e7dcc8 25%)}.bar{width:55%}.labels{padding-top:11px;padding-bottom:22px}.labels span{font-size:11px}.chart:before,.chart:after{font-size:17px}}
+.speakers{width:100%;padding:clamp(22px,4vw,38px);border:1px solid #f1d58d;border-radius:24px;background:linear-gradient(145deg,rgba(255,250,235,.98),rgba(255,235,210,.96));box-shadow:0 18px 48px #27010877;color:#68101a}
+.speakers h2{margin:0 0 22px;text-align:center;font-size:clamp(22px,3vw,30px);letter-spacing:.08em;text-transform:uppercase;color:#8f1420}
+.speaker-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.speaker{padding:17px 19px;border-radius:16px;background:linear-gradient(135deg,#fffdf7,#f8e8c9);border:1px solid #dfbd78;box-shadow:0 5px 14px #7b172012}
+.speaker h3{margin:0 0 8px;color:#a51b28;font-size:16px;letter-spacing:.04em}
+.speaker p{margin:0;color:#4f3030;font-size:15px;line-height:1.55}
+.speaker:nth-child(3){grid-column:1/-1}
+@media(max-width:600px){.speakers{padding:20px 14px;border-radius:17px}.speaker-list{grid-template-columns:1fr;gap:10px}.speaker:nth-child(3){grid-column:auto}.speaker{padding:15px}.speaker p{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.bar,#snow i{animation:none}}
 </style>
 </head>
 <body>
 <div id="snow" aria-hidden="true"></div>
 <main>
+<h1><span>Project Work Diagrams</span></h1>
 <div class="chart" role="img" aria-label="Bar chart: Apples 10 students, Milk 6, Chicken 8, Carrots 2, Potatoes 1">
 <div class="plot">
 <div class="group"><div class="value">10</div><div class="bar" style="--h:100%"></div></div>
@@ -45,7 +54,16 @@ h1 span{display:inline-block;border-top:1px solid #f6d78399;border-bottom:1px so
 </div>
 <div class="labels"><span>Apples</span><span>Milk</span><span>Chicken</span><span>Carrots</span><span>Potatoes</span></div>
 </div>
-<h1><span>Project Work Diagrams</span></h1>
+<section class="speakers" aria-label="Presentation script">
+  <h2>Our Presentation</h2>
+  <div class="speaker-list">
+    <article class="speaker"><h3>Speaker 1</h3><p>Hello everyone! Today we will talk about healthy food. We asked our whole class about their favourite healthy food.</p></article>
+    <article class="speaker"><h3>Speaker 2</h3><p>Healthy food is important because it gives us energy and keeps us strong.</p></article>
+    <article class="speaker"><h3>Speaker 3</h3><p>Our chart shows that apples are the most popular, with 10 votes. Chicken got 8 votes, milk got 6, carrots got 2, and potatoes got 1.</p></article>
+    <article class="speaker"><h3>Speaker 4</h3><p>We should eat more fruits and vegetables.</p></article>
+    <article class="speaker"><h3>Speaker 5</h3><p>Eat healthy and stay strong!</p></article>
+  </div>
+</section>
 </main>
 <script>
 const snow=document.getElementById('snow');
